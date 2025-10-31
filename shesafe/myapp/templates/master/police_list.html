@@ -1,0 +1,39 @@
+{% extends 'master/header.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+    <h2 class="text-center mb-4 text-primary">Police List</h2>
+
+    <!-- Table to Display Police Information -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped shadow-sm rounded-3">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for police_list in data %}
+                <tr>
+                    <td>{{ police_list.Name }}</td> 
+                    <td>{{ police_list.phone_number }}</td>
+                    <td>{{ police_list.Email }}</td> 
+                    <td>{{ police_list.Address }}</td>
+                    <td>
+                        <a href="{% url 'pdelete' %}?police_id={{ police_list.police_id }}" class="btn btn-danger btn-sm rounded-pill" title="Delete Police Record">
+                            <i class="bi bi-trash"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,38 @@
+{% extends "police/header.html" %}
+{% load static %}
+{% block content %}
+
+    <!-- Add Emergency Contact Form -->
+    <h4 class="text-center mt-5">📞 Add Emergency Contact</h4>
+    <form method="POST" action="{% url 'add_emergency_contact' %}" class="mt-4">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="emergency_number">Emergency Number:</label>
+            <input type="text" id="emergency_number" name="emergency_number" class="form-control" required>
+        </div>
+        <div class="form-group mt-3">
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" class="form-control" rows="4"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary mt-4">Save</button>
+    </form>
+
+    <!-- Alert message -->
+    {% if alert_message %}
+    <div class="alert-message text-center mt-3">
+        <strong>Alert: </strong>{{ alert_message }}
+    </div>
+    {% endif %}
+    
+    <!-- Back to top link -->
+    <div class="back-to-top mt-4 text-center">
+        <a href="#">⬆ Back to Top</a>
+    </div>
+</div>
+
+<!-- Bootstrap Scripts -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/5.1.3/js/bootstrap.min.js"></script>
+
+{% endblock content %}

@@ -1,0 +1,127 @@
+{% extends 'user/header.html' %}
+{% load static %}
+{% block content %}
+
+
+
+
+<div class="container-xxl py-5 bg-primary hero-header mb-5">
+    <div class="container my-5 py-5 px-lg-5">
+        <div class="row g-5 py-5">
+            <div class="col-12 text-center">
+                <h1 class="text-white animated zoomIn">Services</h1>
+                <hr class="bg-white mx-auto mt-0" style="width: 90px;">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a class="text-white" href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a class="text-white" href="#">Pages</a></li>
+                        <li class="breadcrumb-item text-white active" aria-current="page">Services</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+<!-- Navbar & Hero End -->
+
+
+<!-- Full Screen Search Start -->
+<div class="modal fade" id="searchModal" tabindex="-1">
+<div class="modal-dialog modal-fullscreen">
+    <div class="modal-content" style="background: rgba(29, 29, 39, 0.7);">
+        <div class="modal-header border-0">
+            <button type="button" class="btn bg-white btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body d-flex align-items-center justify-content-center">
+            <div class="input-group" style="max-width: 600px;">
+                <input type="text" class="form-control bg-transparent border-light p-3" placeholder="Type search keyword">
+                <button class="btn btn-light px-4"><i class="bi bi-search"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+<!-- Full Screen Search End -->
+
+
+    
+
+
+  <!-- Services Hero Section -->
+
+  
+
+<!-- Contact Form Section -->
+<section id="contact" class="contact">
+    {% if messages %}
+        {% for message in messages %}
+            <h6 class="alert alert-success">{{ message }}</h6>
+        {% endfor %}
+    {% endif %}
+
+    <div class="container">
+        <div class="row justify-content-center" data-aos="fade-up">
+            <div class="col-lg-12">
+                <form method="post" action="/e_request/" id="myform">
+                    {% csrf_token %}
+                    <div class="row">
+                        <!-- Left Side: Map -->
+                        <div class="col-md-6">
+                            <div class="form-group mt-3">
+                                <label>Click on the map to select location:</label>
+                                <div id="map" style="height: 340px; width: 100%; border: 1px solid #ccc;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Inputs -->
+                        <div class="col-md-6">
+                            <div class="form-group mt-3">
+                                <label for="latitude">Latitude</label>
+                                <input type="text" class="form-control" name="latitude" id="latitude" required>
+                            </div>
+                            <div class="form-group mt-3">
+                                <label for="longitude">Longitude</label>
+                                <input type="text" class="form-control" name="longitude" id="longitude" required>
+                            </div>
+                            <div class="form-group mt-3">
+                                <label for="description">Description</label>
+                                <textarea class="form-control" name="description" id="description" rows="5" required></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button Centered -->
+                        <div class="col-12 text-center mt-4">
+                            <button type="submit" class="btn btn-success w-25">Submit</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<script src="https://cdn.jsdelivr.net/gh/somanchiu/Keyless-Google-Maps-API@v6.9/mapsJavaScriptAPI.js"></script>
+<script>
+  function initMap() {
+    let latText = document.getElementById("latitude");
+    let longText = document.getElementById("longitude");
+    const myLatlng = { lat: 9.264758, lng: 76.787041 };
+    const map = new google.maps.Map(document.getElementById("map"), {
+      zoom: 16,
+      center: myLatlng,
+    });
+    
+    google.maps.event.addListener(map, 'click', function (event) {
+      latText.value = event.latLng.lat();
+      longText.value = event.latLng.lng();
+    });
+  }
+
+  window.initMap = initMap;
+</script>
+
+<script src="{% static 'Validation/jquery-1.11.1.min.js' %}"></script>
+
+{% endblock %}

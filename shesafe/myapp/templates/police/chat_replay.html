@@ -1,0 +1,91 @@
+{% extends "police/header.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Container for the page -->
+<div class="container mt-5">
+   
+    <div class="col-7 m-auto">
+        {% if messages %}
+        <div id="messages-container">
+            {% for message in messages %}
+                <h6 class="alert alert-success p-2">{{ message }}</h6>
+            {% endfor %}
+        </div>
+        <script>
+            setTimeout(() => {
+                const container = document.getElementById('messages-container');
+                if (container) {
+                    container.style.display = 'none';
+                }
+            }, 1500); 
+        </script>
+        {% endif %}
+    </div>
+
+    <!-- Chat Table Section -->
+    <div class="card shadow-lg border-0 rounded">
+        <div class="card-body">
+            <h4 class="mb-3 text-center text-secondary">All Messages</h4>
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered table-lg">
+                    <thead class="thead-light">
+                        <tr class="text-uppercase">
+                            <th>#</th>
+                            <th>User</th>
+                            <th>Message</th>
+                            <th>Date</th>
+                            <th>Reply</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in data %}
+                        <tr class="table-hover-row">
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ i.user.Name }}</td>
+                            <td>{{ i.message }}</td>
+                            <td>{{ i.date|date:"F j, Y" }}</td>
+                            <td>
+                                {% if i.reply == None %}
+                                    <div class="d-flex flex-column">
+                                        <button onclick="disp('{{ forloop.counter }}')" class="btn btn-sm btn-outline-primary mb-2">Reply</button>
+                                        <div id="fdiv-{{ forloop.counter }}" class="reply-form" style="display: none;">
+                                            <form method="post" action="{% url 'reply_message' %}" class="form-inline">
+                                                {% csrf_token %}
+                                                <input type="hidden" value="{{ i.chat_id }}" name="chat_id">
+                                                <textarea class="form-control mb-2" rows="4" name="reply" placeholder="Type your reply here..." required></textarea>
+                                                <button type="submit" class="btn btn-sm btn-outline-success mt-2">Submit</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                {% else %}
+                                    <p class="mb-0 text-success">{{ i.reply }}</p>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center text-danger">No messages available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for toggle reply form -->
+<script>
+    function disp(counter) {
+        // Hide all reply forms
+        document.querySelectorAll('.reply-form').forEach(function (element) {
+            element.style.display = 'none';
+        });
+
+        // Show the reply form for the specific chat
+        document.getElementById('fdiv-' + counter).style.display = 'block';
+    }
+</script>
+
+{% endblock content %}

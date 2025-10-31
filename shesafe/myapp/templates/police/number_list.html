@@ -1,0 +1,49 @@
+{% extends 'police/header.html' %}
+{% load static %}
+{% block content %}
+
+
+
+<h4 class="text-center mt-5">📞 Emergency Contacts</h4>
+{% if contacts %}
+    <table class="table table-striped mt-4">
+        <thead>
+            <tr>
+                <th>Emergency Number</th>
+                <th>Description</th>
+                <th>Actions</th>  <!-- Add a header for the action buttons -->
+            </tr>
+        </thead>
+        <tbody>
+            {% for contact in contacts %}
+                <tr>
+                    <td>{{ contact.emergency_number }}</td>
+                    <td>{{ contact.description }}</td>
+                    <td>
+                        <a href="{% url 'edit_contact' contact.emergency_id %}" class="btn btn-primary btn-sm">Edit</a>
+                        <a href="{% url 'delete_contact' contact.emergency_id %}" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p class="text-center">No emergency contacts found.</p>
+{% endif %}
+
+<!-- Display any success/error messages -->
+{% if messages %}
+    <div class="alert alert-info mt-4">
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    </div>
+
+<script>
+    setTimeout(function() {
+        // Hide the message after 2 seconds (2000 milliseconds)
+        document.getElementById('messageAlert').style.display = 'none';
+    }, 2000);
+</script>
+{% endif %}
+{% endblock content %}

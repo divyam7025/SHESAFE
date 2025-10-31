@@ -1,0 +1,161 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Women Safety - Admin Panel</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="{% static 'master/assets/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'master/assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'master/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'master/assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'master/assets/css/style.css' %}" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #4a90e2; /* Light blue */
+      --secondary-color: #ff69b4; /* Keeping this pink */
+      --background-color: #f0f8ff; /* A very light blue background */
+      --text-color: #1c3d5a; /* A dark blue for contrast */
+ 
+    }
+
+    body {
+      background-color: var(--background-color);
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .header {
+      background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+      color: white;
+    }
+
+    .sidebar {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .sidebar a {
+      color: white;
+    }
+
+    .btn-primary {
+      background-color: var(--secondary-color);
+      border-color: var(--secondary-color);
+    }
+
+    .custom-dropdown .dropdown-item {
+      color: #1c3d5a; /* Dark blue text color */
+      padding: 10px 20px;
+      font-weight: 500;
+      transition: background-color 0.3s ease, color 0.3s ease; /* Smooth color transition */
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="header fixed-top d-flex align-items-center bg-light shadow-sm px-3">
+    <div class="d-flex align-items-center justify-content-between w-100">
+        <!-- Logo -->
+        <a href="/police_home/" class="logo d-flex align-items-center text-decoration-none">
+           
+            <span class="d-none d-lg-block fw-bold text-dark">Police Panel</span>
+        </a>
+        
+      </div>
+    </header>
+
+  <!-- ======= Sidebar ======= -->
+  <aside id="sidebar" class="sidebar">
+    <ul class="sidebar-nav" id="sidebar-nav">
+      
+        <li class="nav-item">
+            <a class="nav-link" href="/police_home/">
+                <i class="bi bi-grid"></i> <!-- Dashboard Icon -->
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/safetypoint/">
+              <i class="bi bi-shield-exclamation"></i> <!-- Safety Alert Icon -->
+              <span>Safety Point</span>
+          </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/emergency_requests/">
+            <i class="bi bi-bell-fill"></i> 
+            <span>View Emergency Request</span>
+        </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="/reply_message/">
+          <i class="bi bi-chat-dots-fill"></i> 
+          <span>Chat</span>
+      </a>
+  </li>
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-telephone-inbound-fill"></i>
+        <span>Emergency Contacts</span>
+    </a>
+    <ul class="dropdown-menu custom-dropdown" aria-labelledby="navbarDropdown">
+        <li><a class="dropdown-item" href="/add_emergency_contact/">Add New Contact</a></li>
+        <li><a class="dropdown-item" href="/emergency_click_list/">View Emergency List</a></li>
+        <li><a class="dropdown-item" href="/contact_list/">Emergency Number List</a></li>
+        
+    </ul>
+</li>
+
+      
+
+<li class="nav-item">
+  <a class="nav-link" href="/vehicle_list/">
+      <i class="bi bi-truck"></i>
+      <span>Vehicle List</span>
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="/reply_complaint/">
+      <i class="bi bi-envelope-exclamation"></i> 
+      <span>View Complaints</span>
+  </a>
+</li>
+
+<li class="nav-item">
+  <a class="nav-link" href="/police_profile/">
+      <i class="bi bi-person-circle"></i> 
+      <span>Profile</span>
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="/logout_view/">
+      <i class="bi bi-box-arrow-right"></i>
+      <span>Logout</span>
+  </a>
+</li>
+    </ul>
+  </aside><!-- End Sidebar-->
+
+  <main id="main" class="main">
+    {% block content %}
+    {% endblock content %}
+  </main><!-- End #main -->
+
+  <script src="{% static 'master/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'master/assets/js/main.js' %}"></script>
+</body>
+</html>

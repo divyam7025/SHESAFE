@@ -1,0 +1,99 @@
+{% extends 'master/header.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+    <div class="row justify-content-between">
+        <!-- Form Section on Left Side -->
+        <div class="col-md-6">
+            {% if messages %}
+            <div class="alert alert-danger" id="alert-message">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+            <script>
+                setTimeout(() => document.getElementById('alert-message').style.display = 'none', 3000);
+            </script>
+            {% endif %}
+            
+            <div class="card shadow-lg rounded-4 border-0">
+                <div class="card-header bg-primary text-white text-center py-4 rounded-top-3">
+                    <h3 class="mb-0">Add Vehicle</h3>
+                </div>
+                <div class="card-body">
+                    <form action="{% url 'vehicle_details' %}" method="POST">
+                        {% csrf_token %}
+                        
+                        <!-- Plate Number Input -->
+                        <div class="form-group mb-4">
+                            <label for="inputPlateNumber" class="font-weight-bold">Plate Number</label>
+                            <input type="text" class="form-control shadow-sm" id="inputPlateNumber" name="plate_number" placeholder="Enter vehicle plate number" required>
+                        </div>
+                        
+                        <!-- Model Input -->
+                        <div class="form-group mb-4">
+                            <label for="inputModel" class="font-weight-bold">Model</label>
+                            <input type="text" class="form-control shadow-sm" id="inputModel" name="model" placeholder="Enter vehicle model" required>
+                        </div>
+                        
+                        <!-- Assigned Officer Dropdown -->
+                        <div class="form-group mb-4">
+                            <label for="assignedOfficer" class="font-weight-bold">Assigned Officer</label>
+                            <select class="form-control shadow-sm" id="assignedOfficer" name="assigned_officer" required>
+                                <option value="" disabled selected>Select Officer</option>
+                                {% for officer in officers %}
+                                    <option value="{{ officer.police_id }}">{{ officer.Name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="text-center mt-3">
+                            <button type="submit" class="btn btn-primary btn-lg" style="border-radius: 30px; transition: 0.3s; width: 50%; box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Section on Right Side -->
+        <div class="col-md-5">
+            <div class="card shadow-lg rounded-4 border-0">
+                <div class="card-header bg-info text-white text-center py-4 rounded-top-3">
+                    <h3 class="mb-0">Existing Vehicles</h3>
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered table-striped table-hover">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>No</th>
+                                <th>Plate Number</th>
+                                <th>Model</th>
+                                <th>Assigned Officer</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in vehicles %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ i.plate_number }}</td>
+                                <td>{{ i.model }}</td>
+                                <td>{{ i.assigned_officer.Name }}</td>
+                                <td>
+                                    <a href="{% url 'vehicle_delete' %}?vehicle_id={{i.vehicle_id}}" class="btn btn-danger btn-sm" style="border-radius: 20px;">Delete</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

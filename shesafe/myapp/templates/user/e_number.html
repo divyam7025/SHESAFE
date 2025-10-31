@@ -1,0 +1,114 @@
+{% extends 'user/header.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Hero Section Start -->
+<div class="container-xxl py-5 bg-primary hero-header mb-5">
+    <div class="container my-5 py-5 px-lg-5">
+        <div class="row g-5 py-5">
+            <div class="col-12 text-center">
+                <h1 class="text-white animated zoomIn">Emergency Alert</h1>
+                <hr class="bg-white mx-auto mt-0" style="width: 90px;">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a class="text-white" href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a class="text-white" href="#">Services</a></li>
+                        <li class="breadcrumb-item text-white active" aria-current="page">Send Alert</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero Section End -->
+
+<!-- Emergency Alert Form -->
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div class="card shadow-lg p-4" style="width: 100%; max-width: 450px; border-radius: 12px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(8px);">
+        <div class="card-body text-center">
+            <h2 class="text-danger">
+                <i class="fas fa-exclamation-triangle fa-lg"></i> Emergency Alert
+            </h2>
+            <hr class="border-danger">
+
+            <!-- Display success or error messages -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert {% if message.tags %}{{ message.tags }}{% endif %} alert-dismissible fade show text-start" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" class="mt-3">
+                {% csrf_token %}
+
+                <div class="mb-3 text-start">
+                    <label for="contact" class="form-label fw-bold"><i class="fas fa-phone-alt text-danger"></i> Select Emergency Contact:</label>
+                    <select name="contact" id="contact" class="form-select border-danger" required>
+                        <option value="" selected disabled>Choose a contact...</option>
+                        {% for contact in contacts %}
+                            <option value="{{ contact.emergency_id }}">{{ contact.emergency_number }} - <small>{{contact.description}}</small></option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-danger btn-lg alert-btn">
+                        <i class="fas fa-bell fa-shake"></i> Send Alert
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
+
+{% block extra_css %}
+<!-- Custom Styles -->
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #fce4e4, #f8d7da);
+    }
+
+    .card {
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(8px);
+        box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        border: none;
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .btn-danger:hover {
+        background-color: #c82333;
+        transform: scale(1.05);
+    }
+
+    .alert-btn {
+        animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    .alert {
+        font-size: 14px;
+        border-left: 5px solid #dc3545;
+        border-radius: 8px;
+        padding: 10px 15px;
+    }
+
+</style>
+
+{% endblock extra_css %}

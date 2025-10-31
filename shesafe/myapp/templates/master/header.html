@@ -1,0 +1,120 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Women Safety - Admin Panel</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="{% static 'master/assets/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'master/assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'master/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'master/assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'master/assets/css/style.css' %}" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #4a90e2; /* Light blue */
+      --secondary-color: #ff69b4; /* Keeping this pink */
+      --background-color: #f0f8ff; /* A very light blue background */
+      --text-color: #1c3d5a; /* A dark blue for contrast */
+ 
+    }
+
+    body {
+      background-color: var(--background-color);
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .header {
+      background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+      color: white;
+    }
+
+    .sidebar {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .sidebar a {
+      color: white;
+    }
+
+    .btn-primary {
+      background-color: var(--secondary-color);
+      border-color: var(--secondary-color);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="header fixed-top d-flex align-items-center">
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="/index.html" class="logo d-flex align-items-center">
+        
+        <span class="d-none d-lg-block">Admin Panel</span>
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div>
+  </header><!-- End Header -->
+
+  <!-- ======= Sidebar ======= -->
+  <aside id="sidebar" class="sidebar">
+    <ul class="sidebar-nav" id="sidebar-nav">
+      <li class="nav-item">
+        <a class="nav-link" href="/admin_index/">
+            <i class="bi bi-house-door-fill"></i> 
+            <span>Dashboard</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="/police_register/">
+            <i class="bi bi-person-plus-fill"></i> 
+            <span>Add Police</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="/vehicle_details/">
+            <i class="bi bi-car-front-fill"></i> 
+            <span>Add Vehicle</span>
+        </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="/police_list/">
+          <i class="bi bi-person-lines-fill"></i>
+          <span>Police List</span>
+      </a>
+  </li>
+  
+    <li class="nav-item">
+        <a class="nav-link" href="/logout_view/">
+            <i class="bi bi-box-arrow-right"></i> 
+            <span>Logout</span>
+        </a>
+    </li>
+    
+    </ul>
+  </aside><!-- End Sidebar-->
+
+  <main id="main" class="main">
+    {% block content %}
+    {% endblock content %}
+  </main><!-- End #main -->
+
+  <script src="{% static 'master/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'master/assets/js/main.js' %}"></script>
+</body>
+</html>

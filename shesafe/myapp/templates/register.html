@@ -1,0 +1,199 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container-xxl py-5 bg-primary hero-header mb-5">
+    <div class="container my-5 py-5 px-lg-5">
+        <div class="row g-5 py-5">
+            <div class="col-12 text-center">
+                <h1 class="text-white animated zoomIn">Register</h1>
+                <hr class="bg-white mx-auto mt-0" style="width: 90px;">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a class="text-white" href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a class="text-white" href="#">Pages</a></li>
+                        <li class="breadcrumb-item text-white active" aria-current="page">Register</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Navbar & Hero End -->
+
+<!-- Full Screen Search Start -->
+<div class="modal fade" id="searchModal" tabindex="-1">
+    <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content" style="background: rgba(29, 29, 39, 0.7);">
+            <div class="modal-header border-0">
+                <button type="button" class="btn bg-white btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body d-flex align-items-center justify-content-center">
+                <div class="input-group" style="max-width: 600px;">
+                    <input type="text" class="form-control bg-transparent border-light p-3" placeholder="Type search keyword">
+                    <button class="btn btn-light px-4"><i class="bi bi-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<body class="bg-light">
+    <div class="container d-flex justify-content-center align-items-center vh-100">
+        <div class="card p-4 shadow-lg" style="width: 400px;">
+            {% if messages %}
+                <div class="alert alert-danger" id="alert-message">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+
+                <script>
+                    setTimeout(() => document.getElementById('alert-message').style.display = 'none', 3000);
+                </script>
+            {% endif %}
+
+            <form action="{% url 'user_action' %}" method="post" onsubmit="return validateForm()">
+                {% csrf_token %}
+
+                <!-- First row -->
+                <div class="row mb-4">
+                    <div class="col-lg-6">
+                        <div class="form-outline">
+                            <input type="text" id="name" class="form-control form-control-lg" name="name" required />
+                            <label class="form-label" for="name">Full Name</label>
+                            <small id="nameError" class="text-danger" style="display: none;">Please enter only letters.</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-outline">
+                            <input type="text" id="username" class="form-control form-control-lg" name="username" required />
+                            <label class="form-label" for="username">Username</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Second row -->
+                <div class="row mb-4">
+                    <div class="col-lg-6">
+                        <div class="form-outline">
+                            <input type="email" id="email" class="form-control form-control-lg" name="email" required />
+                            <label class="form-label" for="email">Email</label>
+                            <small id="emailError" class="text-danger" style="display: none;">Please enter a valid email address.</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-outline">
+                            <input type="text" id="phone" class="form-control form-control-lg" name="phone" required />
+                            <label class="form-label" for="phone">Phone Number</label>
+                            <small id="phoneError" class="text-danger" style="display: none;">Please enter a valid phone number.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Third row -->
+                <div class="row mb-4">
+                    <div class="col-lg-6">
+                        <div class="form-outline">
+                            <input type="text" id="address" class="form-control form-control-lg" name="address" required />
+                            <label class="form-label" for="address">Address</label>
+                            <small id="addressError" class="text-danger" style="display: none;">Please enter a valid address.</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-outline">
+                            <input type="password" id="password" class="form-control form-control-lg" name="password" required />
+                            <label class="form-label" for="password">Password</label>
+                            <small id="passwordError" class="text-danger" style="display: none;">
+                                Password must be at least 8 characters long, contain both uppercase and lowercase letters, a number, and a special character.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="error-message" class="text-danger text-center"></p>
+
+                <!-- Submit Button -->
+                <div class="d-flex justify-content-center">
+                    <button type="submit" class="btn btn-success btn-block btn-lg">Register</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("name").addEventListener("input", function () {
+            const nameInput = this.value;
+            const nameError = document.getElementById("nameError");
+
+            // Regular expression to allow only letters and spaces
+            const regex = /^[A-Za-z\s]+$/;
+
+            if (!regex.test(nameInput)) {
+                nameError.style.display = "inline";  // Show error message
+            } else {
+                nameError.style.display = "none";  // Hide error message
+            }
+        });
+
+        document.getElementById("email").addEventListener("input", function () {
+            const emailInput = this.value;
+            const emailError = document.getElementById("emailError");
+
+            // Regular expression to validate email format
+            const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+            if (!emailRegex.test(emailInput)) {
+                emailError.style.display = "inline";  // Show error message
+            } else {
+                emailError.style.display = "none";  // Hide error message
+            }
+        });
+
+        document.getElementById("phone").addEventListener("input", function () {
+            const phoneInput = this.value;
+            const phoneError = document.getElementById("phoneError");
+
+            // Regular expression to validate phone number (supports digits, spaces, hyphens)
+            const phoneRegex = /^(\+?[0-9]{1,4}[-\s]?)?(\(?\d{3}\)?[-\s]?)?[\d\s-]{7,10}$/;
+
+            if (!phoneRegex.test(phoneInput)) {
+                phoneError.style.display = "inline";  // Show error message
+            } else {
+                phoneError.style.display = "none";  // Hide error message
+            }
+        });
+
+        document.getElementById("address").addEventListener("input", function () {
+            const addressInput = this.value;
+            const addressError = document.getElementById("addressError");
+
+            // Regular expression to allow letters, numbers, spaces, and common punctuation
+            const addressRegex = /^[A-Za-z0-9\s,.-#]*$/;
+
+            if (!addressRegex.test(addressInput) || addressInput.trim() === "") {
+                addressError.style.display = "inline";  // Show error message
+            } else {
+                addressError.style.display = "none";  // Hide error message
+            }
+        });
+
+        document.getElementById("password").addEventListener("input", function () {
+            const passwordInput = this.value;
+            const passwordError = document.getElementById("passwordError");
+
+            // Regular expression to validate password
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>])[A-Za-z\d!@#$%^&*(),.?":{}|<>]{8,}$/;
+
+            if (!passwordRegex.test(passwordInput)) {
+                passwordError.style.display = "inline";  // Show error message
+            } else {
+                passwordError.style.display = "none";  // Hide error message
+            }
+        });
+    </script>
+
+{% endblock content %}

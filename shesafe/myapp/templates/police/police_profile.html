@@ -1,0 +1,164 @@
+{% extends "police/header.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container-fluid bg-gradient-primary text-white text-center py-5">
+  <h1 class="display-4 fw-bold text-dark">👮‍♂️ Welcome, {{ data.Name }}!</h1>
+  <p class="lead">Manage and update your profile details below.</p>
+</div>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10 col-sm-12">
+      
+      <!-- Profile Card -->
+      <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+        <div class="card-header text-center bg-info text-white py-4">
+          <h5 class="fw-bold m-0">Profile Details</h5>
+        </div>
+
+        <div class="card-body p-4">
+          
+          <!-- Success Message -->
+          {% if messages %}
+          <div class="alert-container">
+            {% for message in messages %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+              <strong>✅ Success:</strong> {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <!-- Profile Image Section -->
+          <div class="text-center mb-4">
+            <img src="{% static 'user/img/pp.png' %}" alt="Profile Avatar" class="rounded-circle shadow-lg" width="50">
+          </div>
+
+          <!-- Profile Form -->
+          <form action="{% url 'police_profile' %}" method="post" enctype="multipart/form-data" onsubmit="return validateProfileForm()">
+            {% csrf_token %}
+
+            <input type="hidden" value="{{ data.police_id }}" name="police">
+
+            <div class="row g-3">
+              
+              <!-- Name Field -->
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="text" id="name" class="form-control border-primary" name="Name" value="{{ data.Name }}" placeholder="Full Name" required>
+                  <label for="name">
+                    <i class="bi bi-person"></i> Full Name
+                </label>
+                
+                </div>
+              </div>
+
+              <!-- Phone Number -->
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="text" id="phone" class="form-control border-primary" name="phone_number" value="{{ data.phone_number }}" placeholder="Phone Number" required>
+                  <label for="phone">📞 Phone Number</label>
+                  <div id="phoneError" class="text-danger small"></div>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="email" id="email" class="form-control border-primary" value="{{ data.Email }}" name="Email" placeholder="Email" required>
+                  <label for="email">✉️ Email</label>
+                  <div id="emailError" class="text-danger small"></div>
+                </div>
+              </div>
+
+              <!-- Address -->
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <textarea id="address" name="Address" class="form-control border-primary" placeholder="Address" rows="3" required>{{ data.Address }}</textarea>
+                  <label for="address">🏠 Address</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Update Button -->
+            <div class="text-center mt-4">
+              <button type="submit" class="btn btn-primary btn-lg px-5 fw-bold shadow-sm">
+                <i class="fas fa-save"></i> Update Profile
+              </button>
+            </div>
+            
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Form Validation Script -->
+<script>
+  function validateProfileForm() {
+    let isValid = true;
+
+    // Phone Validation
+    const phone = document.getElementById('phone').value;
+    const phoneError = document.getElementById('phoneError');
+    phoneError.textContent = '';
+    if (!/^[6789]\d{9}$/.test(phone)) {
+      phoneError.textContent = '⚠️ Phone number must be 10 digits & start with 6, 7, 8, or 9.';
+      isValid = false;
+    }
+
+    // Email Validation
+    const email = document.getElementById('email').value;
+    const emailError = document.getElementById('emailError');
+    emailError.textContent = '';
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      emailError.textContent = '⚠️ Please enter a valid email (example@gmail.com).';
+      isValid = false;
+    }
+
+    return isValid; // Prevent form submission if validation fails
+  }
+</script>
+
+<!-- Additional CSS Styling -->
+<style>
+  /* Profile Image Styling */
+  .rounded-circle {
+    border: 4px solid #0d6efd;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .rounded-circle:hover {
+    transform: scale(1.1);
+  }
+
+  /* Button Hover Effect */
+  .btn-primary:hover {
+    background-color: #0056b3 !important;
+    transform: scale(1.05);
+  }
+
+  /* Input Styling */
+  .form-control {
+    border-radius: 10px;
+  }
+
+  .form-floating label {
+    color: #0d6efd;
+    font-weight: 600;
+  }
+
+  /* Responsive Design Tweaks */
+  @media (max-width: 768px) {
+    .container {
+      padding: 10px;
+    }
+  }
+</style>
+
+{% endblock %}
